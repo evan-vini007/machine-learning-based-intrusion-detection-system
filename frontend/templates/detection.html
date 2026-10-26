@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ML-IDS | Real Threat Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🛡
+            </div>
+
+            <span>ML-IDS</span>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/">
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/detection"
+               class="active">
+                🚨
+                <span>Detection</span>
+            </a>
+
+            <a href="/history">
+                📋
+                <span>History</span>
+            </a>
+
+            <a href="/analytics">
+                📊
+                <span>Analytics</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-status">
+
+            <h4>System Status</h4>
+
+            <div class="online-status">
+
+                <span class="online-dot"></span>
+
+                ONLINE
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="breadcrumb">
+                    ML-IDS / Detection
+                </div>
+
+                <div class="page-title">
+                    Real Threat Detection
+                </div>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="online-status"
+                     style="color:#18a765 !important;">
+
+                    <span class="online-dot"></span>
+
+                    Backend Connected
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <section class="dashboard">
+
+
+            <!-- PAGE TITLE -->
+
+            <div class="page-heading">
+
+                <h1>
+                    Real-Time Threat Detection
+                </h1>
+
+                <p>
+                    Analyze a real CICIDS2017 network-flow sample
+                    using the trained Random Forest IDS models.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 DETECTION CARD
+            ================================================== -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            🧠 ML Detection Engine
+                        </h3>
+
+                        <p style="
+                            margin-top:5px;
+                            color:#77728e;
+                            font-size:11px;
+                        ">
+                            Binary → Multiclass classification
+                        </p>
+
+                    </div>
+
+                    <span class="badge badge-benign">
+                        MODEL READY
+                    </span>
+
+                </div>
+
+
+                <div class="card-body">
+
+
+                    <button
+                        id="runTestBtn"
+                        class="run-test-btn">
+
+                        🚀 RUN REAL TEST SAMPLE
+
+                    </button>
+
+
+                    <p style="
+                        margin-top:10px;
+                        text-align:center;
+                        color:#9893aa;
+                        font-size:10px;
+                    ">
+
+                        Uses an actual row from
+                        <strong>X_test.csv</strong>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 RESULT
+            ================================================== -->
+
+            <div
+                id="resultCard"
+                class="detection-result">
+
+                <div class="result-header">
+
+                    <h2>
+                        Detection Result
+                    </h2>
+
+                    <span
+                        id="prediction"
+                        class="badge badge-benign">
+
+                        WAITING
+
+                    </span>
+
+                </div>
+
+
+                <!-- RESULT GRID -->
+
+                <div class="result-grid">
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Prediction
+                        </span>
+
+                        <span
+                            id="predictionText"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Attack Type
+                        </span>
+
+                        <span
+                            id="attackType"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Confidence
+                        </span>
+
+                        <span
+                            id="confidence"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Risk Level
+                        </span>
+
+                        <span
+                            id="risk"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Network Status
+                        </span>
+
+                        <span
+                            id="status"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Test Sample
+                        </span>
+
+                        <span
+                            id="sampleIndex"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Detection ID
+                        </span>
+
+                        <span
+                            id="detectionId"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="label">
+                            Timestamp
+                        </span>
+
+                        <span
+                            id="detectionTime"
+                            class="value">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIDENCE -->
+
+                <div class="confidence-container">
+
+                    <div class="confidence-header">
+
+                        <span>
+                            Model Confidence
+                        </span>
+
+                        <span id="confidenceLabel">
+                            0%
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div
+                            id="confidenceBar"
+                            class="progress-fill"
+                            style="width:0%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 MODEL INFORMATION
+            ================================================== -->
+
+            <div class="charts-grid"
+                 style="margin-top:20px;">
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            Binary Classifier
+                        </h3>
+
+                        <span class="badge badge-benign">
+                            ACTIVE
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="model-card">
+
+                            <h4>
+                                Random Forest
+                            </h4>
+
+                            <div class="model-label">
+                                BENIGN / ATTACK
+                            </div>
+
+                            <div class="accuracy">
+                                99.91%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            Multiclass Classifier
+                        </h3>
+
+                        <span class="badge badge-benign">
+                            ACTIVE
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="model-card">
+
+                            <h4>
+                                Random Forest
+                            </h4>
+
+                            <div class="model-label">
+                                ATTACK TYPE CLASSIFICATION
+                            </div>
+
+                            <div class="accuracy">
+                                99.75%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <footer class="footer">
+
+            ML-IDS • CICIDS2017
+            • Machine Learning Intrusion Detection System
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="{{ url_for('static',
+                       filename='js/detection.js') }}">
+</script>
+
+
+<!-- =========================================================
+     CACHE BUSTER
+========================================================= -->
+
+<script>
+
+console.log(
+    "Detection page loaded successfully"
+);
+
+console.log(
+    "Backend URL:",
+    window.location.origin
+);
+
+</script>
+
+</body>
+</html>

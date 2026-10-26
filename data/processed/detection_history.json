@@ -1,0 +1,422 @@
+[
+    {
+        "id": 1,
+        "timestamp": "2026-08-26 19:26:12",
+        "sample_index": 46948,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 2,
+        "timestamp": "2026-08-26 19:26:16",
+        "sample_index": 74813,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 3,
+        "timestamp": "2026-08-26 19:26:19",
+        "sample_index": 58302,
+        "prediction": "ATTACK",
+        "attack_type": "FTP-Patator",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 4,
+        "timestamp": "2026-08-26 19:26:23",
+        "sample_index": 63327,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 5,
+        "timestamp": "2026-08-26 19:26:26",
+        "sample_index": 35527,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 6,
+        "timestamp": "2026-08-26 19:26:28",
+        "sample_index": 87055,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 7,
+        "timestamp": "2026-08-26 19:26:31",
+        "sample_index": 54046,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 8,
+        "timestamp": "2026-08-26 19:29:32",
+        "sample_index": 86932,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 9,
+        "timestamp": "2026-08-26 19:29:35",
+        "sample_index": 74238,
+        "prediction": "ATTACK",
+        "attack_type": "PortScan",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 10,
+        "timestamp": "2026-08-26 19:29:38",
+        "sample_index": 45985,
+        "prediction": "ATTACK",
+        "attack_type": "PortScan",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 11,
+        "timestamp": "2026-08-26 19:29:42",
+        "sample_index": 45770,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Slowhttptest",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 12,
+        "timestamp": "2026-08-26 19:29:45",
+        "sample_index": 34605,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 13,
+        "timestamp": "2026-08-26 19:29:48",
+        "sample_index": 24116,
+        "prediction": "ATTACK",
+        "attack_type": "PortScan",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 14,
+        "timestamp": "2026-08-26 19:29:51",
+        "sample_index": 54615,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 15,
+        "timestamp": "2026-08-26 19:29:54",
+        "sample_index": 40240,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 0.8,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 16,
+        "timestamp": "2026-08-26 19:33:59",
+        "sample_index": 68952,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 17,
+        "timestamp": "2026-08-26 19:34:04",
+        "sample_index": 50029,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 18,
+        "timestamp": "2026-08-26 19:34:07",
+        "sample_index": 58981,
+        "prediction": "ATTACK",
+        "attack_type": "PortScan",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 19,
+        "timestamp": "2026-08-26 19:34:14",
+        "sample_index": 84579,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 20,
+        "timestamp": "2026-08-26 19:34:18",
+        "sample_index": 43503,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 21,
+        "timestamp": "2026-08-26 19:34:21",
+        "sample_index": 66232,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 22,
+        "timestamp": "2026-08-26 19:58:29",
+        "sample_index": 74932,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 23,
+        "timestamp": "2026-08-26 19:58:45",
+        "sample_index": 8639,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 24,
+        "timestamp": "2026-08-26 19:58:50",
+        "sample_index": 33176,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 25,
+        "timestamp": "2026-08-26 19:58:53",
+        "sample_index": 58478,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 26,
+        "timestamp": "2026-08-26 19:58:56",
+        "sample_index": 5563,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 27,
+        "timestamp": "2026-08-26 19:58:59",
+        "sample_index": 5505,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 28,
+        "timestamp": "2026-08-26 19:59:47",
+        "sample_index": 63983,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 29,
+        "timestamp": "2026-08-27 15:45:00",
+        "sample_index": 79627,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 30,
+        "timestamp": "2026-09-02 19:37:48",
+        "sample_index": 53607,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 31,
+        "timestamp": "2026-09-02 19:48:03",
+        "sample_index": 59937,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 32,
+        "timestamp": "2026-09-02 19:50:40",
+        "sample_index": 53685,
+        "prediction": "ATTACK",
+        "attack_type": "SSH-Patator",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 33,
+        "timestamp": "2026-09-02 19:50:49",
+        "sample_index": 73691,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 34,
+        "timestamp": "2026-09-02 19:55:53",
+        "sample_index": 37276,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 35,
+        "timestamp": "2026-09-03 08:49:38",
+        "sample_index": 47259,
+        "prediction": "ATTACK",
+        "attack_type": "PortScan",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 36,
+        "timestamp": "2026-09-03 16:12:49",
+        "sample_index": 37710,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 37,
+        "timestamp": "2026-09-10 15:02:09",
+        "sample_index": 1799,
+        "prediction": "ATTACK",
+        "attack_type": "DoS Hulk",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 38,
+        "timestamp": "2026-09-10 15:02:21",
+        "sample_index": 45552,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 39,
+        "timestamp": "2026-09-10 15:05:58",
+        "sample_index": 62324,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 40,
+        "timestamp": "2026-09-12 10:36:27",
+        "sample_index": 73711,
+        "prediction": "BENIGN",
+        "attack_type": "None",
+        "confidence": 1.0,
+        "risk": "LOW",
+        "status": "ALLOWED"
+    },
+    {
+        "id": 41,
+        "timestamp": "2026-10-02 19:51:25",
+        "sample_index": 63444,
+        "prediction": "ATTACK",
+        "attack_type": "DDoS",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    },
+    {
+        "id": 42,
+        "timestamp": "2026-10-02 19:51:46",
+        "sample_index": 60840,
+        "prediction": "ATTACK",
+        "attack_type": "PortScan",
+        "confidence": 1.0,
+        "risk": "CRITICAL",
+        "status": "BLOCKED"
+    }
+]

@@ -1,0 +1,18 @@
+                          precision    recall  f1-score   support
+
+                  BENIGN     0.9981    0.9981    0.9981     20000
+                     Bot     0.9668    0.9668    0.9668       391
+                    DDoS     1.0000    1.0000    1.0000     20000
+           DoS GoldenEye     0.9956    0.9981    0.9968      2059
+                DoS Hulk     0.9992    0.9992    0.9992     20000
+        DoS Slowhttptest     0.9973    0.9927    0.9950      1100
+           DoS slowloris     0.9948    0.9948    0.9948      1159
+             FTP-Patator     1.0000    0.9994    0.9997      1587
+                PortScan     0.9993    0.9998    0.9995     20000
+             SSH-Patator     1.0000    0.9992    0.9996      1180
+Web Attack - Brute Force     0.7672    0.8538    0.8082       301
+        Web Attack - XSS     0.5169    0.3538    0.4201       130
+
+                accuracy                         0.9975     87907
+               macro avg     0.9363    0.9296    0.9315     87907
+            weighted avg     0.9974    0.9975    0.9974     87907

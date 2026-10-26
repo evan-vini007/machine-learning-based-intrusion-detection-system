@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ML-IDS | Detection History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🛡
+            </div>
+
+            <div>
+                <h1>ML-<span>IDS</span></h1>
+                <small>SECURITY INTELLIGENCE</small>
+            </div>
+
+        </div>
+
+
+        <div class="nav-title">
+            MONITORING
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="/">
+                ◈ Dashboard
+            </a>
+
+            <a href="/detection">
+                ◉ Threat Detection
+            </a>
+
+            <a href="/history"
+               class="active">
+                ◷ Detection History
+            </a>
+
+            <a href="/analytics">
+                ◌ Analytics
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="main">
+
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <h2>Detection History</h2>
+
+                <p>
+                    Historical ML-IDS security events
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="panel-title">
+                        SECURITY EVENTS
+                    </div>
+
+                    <div class="panel-subtitle">
+                        Latest 100 detection records
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Timestamp</th>
+                            <th>Prediction</th>
+                            <th>Attack Type</th>
+                            <th>Confidence</th>
+                            <th>Risk</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="historyTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+<script>
+
+async function loadHistory() {
+
+    const response =
+        await fetch("/api/history");
+
+    const data =
+        await response.json();
+
+    const table =
+        document.getElementById(
+            "historyTable"
+        );
+
+    if (!data.length) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    <div class="empty">
+                        No detection history yet.
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    table.innerHTML =
+        data.reverse().map(row => {
+
+            const danger =
+                row.prediction === "ATTACK";
+
+            return `
+
+                <tr>
+
+                    <td>
+                        ${row.timestamp}
+                    </td>
+
+                    <td>
+                        <span class="badge ${
+                            danger
+                            ? "danger"
+                            : "safe"
+                        }">
+                            ${row.prediction}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${row.attack_type}
+                    </td>
+
+                    <td>
+                        ${row.confidence}%
+                    </td>
+
+                    <td>
+                        <span class="badge ${
+                            row.risk === "LOW"
+                            ? "safe"
+                            : "danger"
+                        }">
+                            ${row.risk}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${row.status}
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+}
+
+
+loadHistory();
+
+</script>
+
+</body>
+
+</html>
