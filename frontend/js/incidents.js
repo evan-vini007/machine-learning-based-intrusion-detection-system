@@ -33,15 +33,14 @@
             body.innerHTML = data.items.length ? data.items.map((i) => `
                 <tr class="clickable ${state.selected === i.id ? "selected" : ""}" data-id="${i.id}" tabindex="0">
                     <td class="mono nowrap">${M.incidentId(i.id)}</td>
-                    <td>${M.esc(i.attack_type || "—")}</td>
+                    <td>${M.esc(i.attack_type || "—")}<span class="cell-sub">${M.esc(M.fmtShort(i.created_at))}</span></td>
                     <td>${M.severityBadge(i.severity)}</td>
                     <td>${M.statusBadge(i.status)}</td>
-                    <td class="nowrap">${M.esc(M.fmtShort(i.created_at))}</td>
-                </tr>`).join("") : M.emptyRow(5, "No incidents in this view",
+                </tr>`).join("") : M.emptyRow(4, "No incidents in this view",
                 state.status === "open" ? " Attacks at or above the incident threshold appear here." : "");
             M.renderPager($("incPager"), data, (page) => { state.page = page; loadList(); });
         } catch (err) {
-            if (my === seq) body.innerHTML = M.errorRow(5, err.message);
+            if (my === seq) body.innerHTML = M.errorRow(4, err.message);
         }
     }
 

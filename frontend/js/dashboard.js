@@ -35,8 +35,8 @@
         Charts.upsert("trendChart", () => ({
             type: "bar",
             data: { labels: [], datasets: [
-                { label: "Attack", data: [], backgroundColor: Charts.COLORS.danger, stack: "s", borderRadius: 3 },
-                { label: "Benign", data: [], backgroundColor: Charts.COLORS.success, stack: "s", borderRadius: 3 },
+                { label: "Attack", data: [], backgroundColor: Charts.COLORS.accent, stack: "s", borderRadius: 3 },
+                { label: "Benign", data: [], backgroundColor: Charts.COLORS.benign, stack: "s", borderRadius: 3 },
             ] },
             options: {
                 plugins: { legend: { position: "bottom" } },
@@ -110,7 +110,7 @@
                 <td class="mono">#${r.id}</td>
                 <td class="nowrap">${M.esc(M.fmtTime(r.created_at))}</td>
                 <td>${M.esc(M.sourceLabel(r.source))}</td>
-                <td>${M.predictionBadge(r.prediction)}</td>
+                <td>${M.predictionBadge(r.prediction, r.attack_score)}</td>
                 <td>${M.esc(r.attack_type || "—")}</td>
                 <td class="num">${M.fmtScore(r.confidence)}</td>
                 <td>${M.severityBadge(r.severity)}</td>

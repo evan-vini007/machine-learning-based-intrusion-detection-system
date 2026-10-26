@@ -56,7 +56,7 @@
             <td class="mono">#${r.id}</td>
             <td class="nowrap">${M.esc(M.fmtTime(r.created_at))}</td>
             <td>${M.esc(M.sourceLabel(r.source))}</td>
-            <td>${M.predictionBadge(r.prediction)}</td>
+            <td>${M.predictionBadge(r.prediction, r.attack_score)}</td>
             <td>${M.esc(r.attack_type || "—")}</td>
             <td class="num">${M.fmtScore(r.confidence)}</td>
             <td>${M.severityBadge(r.severity)}</td>
@@ -107,7 +107,7 @@
         try {
             const d = await M.api(`/api/detections/${id}`);
             body.innerHTML = `
-                <div class="panel-actions">${M.predictionBadge(d.prediction)} ${M.severityBadge(d.severity)}
+                <div class="panel-actions">${M.predictionBadge(d.prediction, d.attack_score)} ${M.severityBadge(d.severity)}
                     ${d.incident ? `<a href="/incidents?open=${d.incident.id}">${M.incidentId(d.incident.id)}</a> ${M.statusBadge(d.incident.status)}` : ""}</div>
                 <dl class="kv mt">
                     <dt>Time</dt><dd>${M.esc(M.fmtTime(d.created_at))}</dd>

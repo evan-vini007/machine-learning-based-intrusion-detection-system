@@ -27,10 +27,20 @@ NAV = [
     ("overview", "/", "Overview"),
     ("detection", "/detection", "Threat Detection"),
     ("history", "/history", "Detection Log"),
-    ("incidents", "/incidents", "Incidents"),
+    ("incidents", "/incidents", "Incident Management"),
     ("model", "/model", "Model Intelligence"),
     ("reports", "/reports", "Reports & Audit"),
 ]
+
+
+SUBTITLES = {
+    "overview": "Security posture from recorded detections and the evaluated model",
+    "detection": "Classify network flows from the test set, a CSV file or JSON input",
+    "history": "Search, filter and export every recorded detection",
+    "incidents": "Triage, investigate and resolve alerts with a full audit trail",
+    "model": "How the detection model was trained, evaluated and how fast it runs",
+    "reports": "Summaries, exports and the audit log for any time range",
+}
 
 
 def _evaluation_loader(path):
@@ -94,6 +104,7 @@ def _register_pages(app):
     def page(template, active, title):
         model = app.extensions["mlids"]["model"]
         return render_template(template, nav=NAV, active=active, page_title=title,
+                               page_sub=SUBTITLES.get(active, ""),
                                model_ready=model.ready, model_version=model.version)
 
     app.add_url_rule("/", "overview", lambda: page("dashboard.html", "overview", "Overview"))

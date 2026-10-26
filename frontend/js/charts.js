@@ -2,21 +2,24 @@
 "use strict";
 
 const Charts = (() => {
+    // mirrors the tokens in css/style.css (white + light pink theme)
     const COLORS = {
-        accent: "#9b87f5",
-        success: "#39c58a",
-        warning: "#f5b942",
-        danger: "#f06464",
-        info: "#6cb4f5",
-        critical: "#ff4d6d",
-        text: "#c9c3da",
-        grid: "rgba(155,148,179,.14)",
+        accent: "#d9578b",      // rose: attack / highlighted series
+        accentSoft: "#f6c9dc",
+        success: "#23865b",
+        benign: "#8fcfae",      // soft green for benign volume so attacks stand out
+        warning: "#b7791f",
+        danger: "#c63d50",
+        info: "#5576a8",
+        critical: "#9e1f3a",
+        text: "#766b74",
+        grid: "#f3e4eb",
     };
-    // categorical palette for attack classes (distinguishable on dark backgrounds)
-    const PALETTE = ["#9b87f5", "#f06464", "#f5b942", "#39c58a", "#6cb4f5", "#e58fd8",
-                     "#ff9f6b", "#5fd4d4", "#c3e86b", "#b5a9f7", "#ff6b9a", "#8fa8c9"];
+    // categorical palette for attack classes: rose tones balanced with distinct neutrals
+    const PALETTE = ["#d9578b", "#5576a8", "#e879a9", "#b7791f", "#23865b", "#9e1f3a",
+                     "#f2a7c6", "#8a7f88", "#7e9cc9", "#c7477b", "#d9b26b", "#b9aeb6"];
     const SEVERITY_COLORS = { critical: COLORS.critical, high: COLORS.danger, medium: COLORS.warning,
-                              low: COLORS.info, info: "#7d7696" };
+                              low: COLORS.info, info: "#cdbfc8" };
 
     const available = typeof window.Chart !== "undefined";
     if (available) {
@@ -26,8 +29,11 @@ const Charts = (() => {
         Chart.defaults.borderColor = COLORS.grid;
         Chart.defaults.animation.duration = 250;
         Chart.defaults.plugins.legend.labels.boxWidth = 12;
-        Chart.defaults.plugins.tooltip.backgroundColor = "#1d1b2b";
-        Chart.defaults.plugins.tooltip.borderColor = "#4a4466";
+        Chart.defaults.plugins.tooltip.backgroundColor = "#ffffff";
+        Chart.defaults.plugins.tooltip.titleColor = "#29232b";
+        Chart.defaults.plugins.tooltip.bodyColor = "#4a4049";
+        Chart.defaults.plugins.tooltip.borderColor = "#f1dce5";
+        Chart.defaults.plugins.tooltip.padding = 10;
         Chart.defaults.plugins.tooltip.borderWidth = 1;
         Chart.defaults.maintainAspectRatio = false;
     }

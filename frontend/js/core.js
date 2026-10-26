@@ -92,8 +92,13 @@ const MLIDS = (() => {
         return Number(x).toFixed(3);
     }
 
-    function predictionBadge(pred) {
+    const REVIEW_BELOW = 0.6; // matches low_confidence_threshold in config/severity_rules.json
+
+    function predictionBadge(pred, attackScore) {
         const p = String(pred || "").toUpperCase();
+        if (p === "ATTACK" && attackScore != null && attackScore < REVIEW_BELOW) {
+            return '<span class="badge review" title="Attack score below 0.6: analyst review required">SUSPICIOUS</span>';
+        }
         if (p === "ATTACK") return '<span class="badge attack">ATTACK</span>';
         if (p === "BENIGN") return '<span class="badge benign">BENIGN</span>';
         return '<span class="badge unknown">UNKNOWN</span>';

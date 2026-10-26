@@ -58,8 +58,8 @@ const Reports = (() => {
         Charts.upsert("reportTrend", () => ({
             type: "bar",
             data: { labels: [], datasets: [
-                { label: "Attack", data: [], backgroundColor: Charts.COLORS.danger, stack: "s", borderRadius: 3 },
-                { label: "Benign", data: [], backgroundColor: Charts.COLORS.success, stack: "s", borderRadius: 3 }] },
+                { label: "Attack", data: [], backgroundColor: Charts.COLORS.accent, stack: "s", borderRadius: 3 },
+                { label: "Benign", data: [], backgroundColor: Charts.COLORS.benign, stack: "s", borderRadius: 3 }] },
             options: { plugins: { legend: { position: "bottom" } },
                        scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } },
         }), (chart) => {
@@ -71,7 +71,7 @@ const Reports = (() => {
         const attacks = Object.entries(s.attack_distribution);
         Charts.upsert("reportAttackChart", () => ({
             type: "doughnut",
-            data: { labels: [], datasets: [{ data: [], backgroundColor: Charts.PALETTE, borderWidth: 0 }] },
+            data: { labels: [], datasets: [{ data: [], backgroundColor: Charts.PALETTE, borderColor: "#ffffff", borderWidth: 2 }] },
             options: { cutout: "62%", plugins: { legend: { position: "right" } } },
         }), (chart) => {
             chart.data.labels = attacks.map(([k]) => k);
@@ -80,7 +80,7 @@ const Reports = (() => {
 
         const sevOrder = ["critical", "high", "medium", "low", "info"];
         M.renderBars($("sevBars"), sevOrder.filter((k) => s.severity_distribution[k])
-            .map((k) => ({ label: k, value: s.severity_distribution[k] })));
+            .map((k) => ({ label: k[0].toUpperCase() + k.slice(1), value: s.severity_distribution[k], tone: `sev-${k}` })));
         M.renderBars($("srcBars"), Object.entries(s.source_distribution)
             .map(([k, v]) => ({ label: M.sourceLabel(k), value: v })));
         return s;

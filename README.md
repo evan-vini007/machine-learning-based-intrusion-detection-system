@@ -60,7 +60,7 @@ backend/
   logging_setup.py  JSON-lines application log (logs/app.log, rotating)
 frontend/
   templates/        Jinja templates (base layout + one per page)
-  css/style.css     Single stylesheet (dark lavender SOC theme)
+  css/style.css     Single stylesheet: white + light-pink theme, all colours as CSS variables in :root
   js/               core.js (API/format helpers), charts.js (in-place chart updates), one script per page
   vendor/           Chart.js 4.4.7 (served locally; no CDN needed)
 training/           Reproducible ML pipeline (see §4)

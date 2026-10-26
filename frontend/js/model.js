@@ -101,7 +101,8 @@
                 td.title = `True ${labels[i]} → predicted ${labels[j]}: ${n.toLocaleString()} flows (${(frac * 100).toFixed(2)}%)`;
                 if (n > 0) {
                     const alpha = Math.max(0.12, Math.sqrt(frac));
-                    td.style.backgroundColor = i === j ? `rgba(155,135,245,${alpha})` : `rgba(240,100,100,${alpha})`;
+                    // diagonal (correct) in rose, errors in danger red; dark text stays readable up to alpha 1
+                    td.style.backgroundColor = i === j ? `rgba(232,121,169,${alpha * 0.75})` : `rgba(198,61,80,${alpha * 0.6})`;
                 }
                 tr.appendChild(td);
             });
@@ -125,8 +126,8 @@
         Charts.upsert("thresholdChart", () => ({
             type: "line",
             data: { labels: [], datasets: [
-                { label: "Attack recall (%)", data: [], borderColor: Charts.COLORS.success, pointRadius: 0, yAxisID: "y" },
-                { label: "False-positive rate (%)", data: [], borderColor: Charts.COLORS.danger, pointRadius: 0, yAxisID: "y1" },
+                { label: "Attack recall (%)", data: [], borderColor: Charts.COLORS.success, borderWidth: 2, pointRadius: 0, yAxisID: "y" },
+                { label: "False-positive rate (%)", data: [], borderColor: Charts.COLORS.accent, borderWidth: 2, pointRadius: 0, yAxisID: "y1" },
             ] },
             options: {
                 interaction: { mode: "index", intersect: false },

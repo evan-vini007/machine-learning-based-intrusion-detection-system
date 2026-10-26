@@ -61,16 +61,14 @@
         <div class="chart-box short"><canvas id="severityChart" aria-label="Severity distribution chart" role="img"></canvas></div>
     </div>
     <div class="panel">
-        <div class="panel-head"><div><h2>Monitoring status</h2><p>What is producing detections</p></div></div>
+        <div class="panel-head"><div><h2>Detection sources</h2><p>Where recorded detections came from</p></div></div>
         <dl class="kv" id="monitorInfo">
-            <dt>Live capture</dt><dd><span class="badge unknown">Not installed</span></dd>
-            <dt>Active mode</dt><dd>Offline analysis</dd>
             <dt>Last detection</dt><dd id="lastDetection">—</dd>
             <dt>Sources</dt><dd id="sourceMix">—</dd>
             <dt>Replay accuracy</dt><dd id="replayAccuracy">—</dd>
         </dl>
-        <p class="subtle mt">Live packet capture needs a CICFlowMeter-compatible collector, which is not installed.
-            The model is never presented as monitoring live traffic.</p>
+        <p class="subtle mt">Detections come from offline analysis (test-set replay, CSV upload or the API).
+            Live packet capture is not installed, so no live monitoring status is shown.</p>
     </div>
 </div>
 
