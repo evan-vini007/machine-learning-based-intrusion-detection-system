@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML-IDS Security Report</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="print-page">
+<div class="report">
+    <div class="panel-actions no-print">
+        <button class="btn primary" id="printBtn">Print / Save as PDF</button>
+        <a class="btn" href="/reports">Back to Reports</a>
+    </div>
+
+    <h1 class="mt">ML-IDS Security Report</h1>
+    <p class="subtle">Scope: <span id="pScope"></span> · Generated <span id="pGenerated"></span> ·
+        Model {{ model_version or 'unavailable' }}</p>
+    <div id="pError"></div>
+
+    <h2>Summary</h2>
+    <div class="metric-grid" id="pSummary"></div>
+
+    <h2>Attack categories</h2>
+    <table class="data"><thead><tr><th>Category</th><th class="num">Detections</th><th class="num">Share</th></tr></thead>
+        <tbody id="pAttacks"></tbody></table>
+
+    <h2>Severity</h2>
+    <table class="data"><thead><tr><th>Severity</th><th class="num">Detections</th></tr></thead><tbody id="pSeverity"></tbody></table>
+
+    <h2>Open incidents</h2>
+    <table class="data"><thead><tr><th>Incident</th><th>Attack type</th><th>Severity</th><th>Status</th><th>Opened</th></tr></thead>
+        <tbody id="pIncidents"></tbody></table>
+
+    <h2>Recent detections</h2>
+    <p class="subtle" id="pDetNote"></p>
+    <table class="data"><thead><tr><th>ID</th><th>Time</th><th>Source</th><th>Prediction</th><th>Attack type</th>
+        <th class="num">Score</th><th>Severity</th></tr></thead><tbody id="pDetections"></tbody></table>
+
+    <h2>Detection model</h2>
+    <div id="pModel" class="subtle">Model evaluation unavailable.</div>
+
+    <p class="notice mt">Detections in this report were produced offline (dataset replay of held-out CICIDS2017 flows,
+        CSV upload or API input), not from live network capture. Model metrics describe the CICIDS2017 test split and do
+        not guarantee performance on other networks. Severity follows the documented rules in config/severity_rules.json.</p>
+</div>
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+</body>
+</html>

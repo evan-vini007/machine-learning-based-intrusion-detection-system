@@ -16,3 +16,6 @@ instance/
 *.db-shm
 *.tmp
 .env
+data/processed/splits_v2/*.npz
+logs/*.log
+logs/*.log.*

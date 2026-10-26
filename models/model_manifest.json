@@ -1,0 +1,7 @@
+{
+  "artifact": "mlids_rf_v2.joblib",
+  "sha256": "1ea1c758cb6dde36ac8fce3e6433c77b19e9c0bccf49b068914c219bd864a08a",
+  "model_version": "rf-v2-20261026",
+  "created_at": "2026-10-26T20:41:22",
+  "evaluation": "results/evaluation/final_evaluation.json"
+}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block topbar_actions %}
+<label class="field" title="Your name is recorded in the incident audit trail">
+    <input type="text" id="analystName" placeholder="Analyst name" maxlength="60" aria-label="Analyst name">
+</label>
+{% endblock %}
+
+{% block content %}
+<div class="grid wide-right">
+    <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Incident status">
+            <button class="tab" role="tab" data-status="open" aria-selected="true">Open<span class="count" id="c-open"></span></button>
+            <button class="tab" role="tab" data-status="new" aria-selected="false">New<span class="count" id="c-new"></span></button>
+            <button class="tab" role="tab" data-status="investigating" aria-selected="false">Investigating<span class="count" id="c-investigating"></span></button>
+            <button class="tab" role="tab" data-status="resolved" aria-selected="false">Resolved<span class="count" id="c-resolved"></span></button>
+            <button class="tab" role="tab" data-status="" aria-selected="false">All</button>
+        </div>
+        <div class="toolbar">
+            <label class="field grow">Search<input type="search" id="incSearch" placeholder="INC id, attack type…"></label>
+            <label class="field">Severity
+                <select id="incSeverity"><option value="">All</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select>
+            </label>
+        </div>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Incident</th><th>Attack type</th><th>Severity</th><th>Status</th><th>Opened</th></tr></thead>
+                <tbody id="incBody"><tr><td colspan="5"><div class="empty-state">Loading…</div></td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="incPager"></div>
+    </div>
+
+    <div class="panel" id="incDetail" aria-live="polite">
+        <div class="empty-state"><strong>Select an incident</strong>Choose an incident from the queue to investigate it.</div>
+    </div>
+</div>
+
+<div class="panel mt">
+    <div class="panel-head"><div><h2>How incidents are created</h2>
+        <p>Documented, configurable rules (config/severity_rules.json)</p></div></div>
+    <div id="rulesBox" class="subtle">Loading rules…</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/explain.js') }}"></script>
+<script src="{{ url_for('static', filename='js/incidents.js') }}"></script>
+{% endblock %}

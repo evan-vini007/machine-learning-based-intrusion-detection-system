@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | ML-IDS SOC</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ active }}">
+
+<svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></symbol>
+</svg>
+
+<div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+            <div class="brand-mark"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <div class="brand-text">
+                <div class="brand-name">ML-IDS</div>
+                <div class="brand-sub">Security Operations Center</div>
+            </div>
+        </div>
+        <div class="nav-label">Workspace</div>
+        <nav class="nav">
+            {% set icons = {'overview': 'i-grid', 'detection': 'i-radar', 'history': 'i-list',
+                            'incidents': 'i-alert', 'model': 'i-cpu', 'reports': 'i-file'} %}
+            {% for key, href, label in nav %}
+            <a href="{{ href }}" class="{{ 'active' if key == active else '' }}"
+               {% if key == active %}aria-current="page"{% endif %} title="{{ label }}">
+                <svg class="icon"><use href="#{{ icons[key] }}"/></svg>
+                <span>{{ label }}</span>
+                {% if key == 'incidents' %}<em class="badge-count" id="navOpenIncidents" data-zero="true"></em>{% endif %}
+            </a>
+            {% endfor %}
+        </nav>
+        <div class="sidebar-foot">
+            <div class="row"><span>Model</span>
+                <strong>{{ model_version if model_ready else 'Unavailable' }}</strong></div>
+            <div class="row"><span>Mode</span><strong>Offline analysis</strong></div>
+            <div class="row"><span>Dataset</span><strong>CICIDS2017</strong></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="crumb">ML-IDS / {{ page_title }}</div>
+                <h1>{{ page_title }}</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="chip {{ 'ok' if model_ready else 'bad' }}" id="modelChip"
+                      title="Status of the trained model loaded by the server">
+                    <span class="dot"></span>{{ 'Model loaded' if model_ready else 'Model unavailable' }}
+                </span>
+                <span class="chip off" title="Live packet capture is not installed; detections come from dataset replay, CSV upload or the API.">
+                    <span class="dot"></span>Live capture: not installed
+                </span>
+                {% block topbar_actions %}{% endblock %}
+            </div>
+        </header>
+
+        <section class="content">
+            {% if not model_ready %}
+            <div class="error-state" role="alert">
+                The trained model could not be loaded, so new predictions are disabled. Historical records remain
+                available. Run <span class="mono">python -m training.train_final</span> and restart the server.
+            </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+            <div class="foot">ML-IDS · Random Forest intrusion detection on CICIDS2017 flow features ·
+                Detections are produced from dataset replay, CSV upload or the prediction API.</div>
+        </section>
+    </main>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

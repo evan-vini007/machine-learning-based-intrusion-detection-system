@@ -1,0 +1,44 @@
+{
+  "mode": "new",
+  "app_init_seconds": 0.8238929999934044,
+  "memory_before_mb": 152.956928,
+  "memory_after_init_mb": 258.961408,
+  "detect_replay": {
+    "n": 20,
+    "median_ms": 8.550349994038697,
+    "p95_ms": 11.725504994683433,
+    "mean_ms": 9.00828000085312
+  },
+  "dashboard_api_small_history": {
+    "n": 20,
+    "median_ms": 0.7661500058020465,
+    "p95_ms": 0.8620399923529476,
+    "mean_ms": 0.7706450014666189
+  },
+  "dashboard_api_5k_history": {
+    "n": 20,
+    "median_ms": 4.441450000740588,
+    "p95_ms": 5.379559993889416,
+    "mean_ms": 4.5746049989247695
+  },
+  "history_page_5k_history": {
+    "n": 20,
+    "median_ms": 0.5366000041249208,
+    "p95_ms": 0.5674650055880193,
+    "mean_ms": 0.5385050018958282
+  },
+  "detect_replay_5k_history": {
+    "n": 20,
+    "median_ms": 8.541149996744934,
+    "p95_ms": 11.196370000106981,
+    "mean_ms": 9.067969999159686
+  },
+  "dashboard_page_html": {
+    "n": 20,
+    "median_ms": 0.38145000871736556,
+    "p95_ms": 0.41935500121326186,
+    "mean_ms": 0.3856350012938492
+  },
+  "memory_end_mb": 267.337728,
+  "generated_at": "2026-10-26T20:54:17"
+}

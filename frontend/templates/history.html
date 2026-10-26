@@ -1,235 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
+{% block topbar_actions %}
+<button class="btn sm" id="exportCsv"><svg class="icon"><use href="#i-download"/></svg>CSV</button>
+<button class="btn sm" id="exportJson"><svg class="icon"><use href="#i-download"/></svg>JSON</button>
+{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
+<div class="panel">
+    <form class="toolbar" id="filters" role="search" autocomplete="off">
+        <label class="field grow">Search
+            <input type="search" name="q" placeholder="ID, attack type, source, file…" aria-label="Search detections">
+        </label>
+        <label class="field">Prediction
+            <select name="prediction"><option value="">All</option><option value="ATTACK">Attack</option><option value="BENIGN">Benign</option></select>
+        </label>
+        <label class="field">Attack type
+            <select name="attack_type" id="attackTypeFilter"><option value="">All</option></select>
+        </label>
+        <label class="field">Severity
+            <select name="severity"><option value="">All</option><option>critical</option><option>high</option><option>medium</option><option>low</option><option>info</option></select>
+        </label>
+        <label class="field">Source
+            <select name="source" id="sourceFilter"><option value="">All</option></select>
+        </label>
+        <label class="field">From<input type="date" name="from"></label>
+        <label class="field">To<input type="date" name="to"></label>
+        <button class="btn ghost" type="reset">Reset</button>
+    </form>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>ML-IDS | Detection History</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
-</head>
-
-
-<body>
-
-<div class="app">
-
-
-    <aside class="sidebar">
-
-        <div class="logo">
-
-            <div class="logo-icon">
-                🛡
-            </div>
-
-            <div>
-                <h1>ML-<span>IDS</span></h1>
-                <small>SECURITY INTELLIGENCE</small>
-            </div>
-
-        </div>
-
-
-        <div class="nav-title">
-            MONITORING
-        </div>
-
-
-        <nav class="nav">
-
-            <a href="/">
-                ◈ Dashboard
-            </a>
-
-            <a href="/detection">
-                ◉ Threat Detection
-            </a>
-
-            <a href="/history"
-               class="active">
-                ◷ Detection History
-            </a>
-
-            <a href="/analytics">
-                ◌ Analytics
-            </a>
-
-        </nav>
-
-    </aside>
-
-
-    <main class="main">
-
-
-        <div class="topbar">
-
-            <div class="page-title">
-
-                <h2>Detection History</h2>
-
-                <p>
-                    Historical ML-IDS security events
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="panel">
-
-
-            <div class="panel-header">
-
-                <div>
-
-                    <div class="panel-title">
-                        SECURITY EVENTS
-                    </div>
-
-                    <div class="panel-subtitle">
-                        Latest 100 detection records
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Timestamp</th>
-                            <th>Prediction</th>
-                            <th>Attack Type</th>
-                            <th>Confidence</th>
-                            <th>Risk</th>
-                            <th>Status</th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody id="historyTable">
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-        </div>
-
-
-    </main>
-
+    <div class="table-wrap">
+        <table class="data" id="logTable">
+            <thead><tr>
+                <th><button class="sort" type="button" data-sort="id">ID</button></th>
+                <th><button class="sort" type="button" data-sort="time" data-active="true">Time ▼</button></th>
+                <th>Source</th>
+                <th>Prediction</th>
+                <th><button class="sort" type="button" data-sort="attack_type">Attack type</button></th>
+                <th class="num"><button class="sort" type="button" data-sort="confidence">Score</button></th>
+                <th><button class="sort" type="button" data-sort="severity">Severity</button></th>
+                <th>Ground truth</th>
+                <th>Incident</th>
+            </tr></thead>
+            <tbody id="logBody"><tr><td colspan="9"><div class="empty-state">Loading…</div></td></tr></tbody>
+        </table>
+    </div>
+    <div class="pager" id="pager"></div>
 </div>
 
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-labelledby="drawerTitle" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+        <h2 id="drawerTitle">Detection</h2>
+        <button class="btn sm ghost" id="drawerClose" aria-label="Close details"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+</aside>
+{% endblock %}
 
-<script>
-
-async function loadHistory() {
-
-    const response =
-        await fetch("/api/history");
-
-    const data =
-        await response.json();
-
-    const table =
-        document.getElementById(
-            "historyTable"
-        );
-
-    if (!data.length) {
-
-        table.innerHTML = `
-            <tr>
-                <td colspan="6">
-                    <div class="empty">
-                        No detection history yet.
-                    </div>
-                </td>
-            </tr>
-        `;
-
-        return;
-    }
-
-
-    table.innerHTML =
-        data.reverse().map(row => {
-
-            const danger =
-                row.prediction === "ATTACK";
-
-            return `
-
-                <tr>
-
-                    <td>
-                        ${row.timestamp}
-                    </td>
-
-                    <td>
-                        <span class="badge ${
-                            danger
-                            ? "danger"
-                            : "safe"
-                        }">
-                            ${row.prediction}
-                        </span>
-                    </td>
-
-                    <td>
-                        ${row.attack_type}
-                    </td>
-
-                    <td>
-                        ${row.confidence}%
-                    </td>
-
-                    <td>
-                        <span class="badge ${
-                            row.risk === "LOW"
-                            ? "safe"
-                            : "danger"
-                        }">
-                            ${row.risk}
-                        </span>
-                    </td>
-
-                    <td>
-                        ${row.status}
-                    </td>
-
-                </tr>
-
-            `;
-
-        }).join("");
-}
-
-
-loadHistory();
-
-</script>
-
-</body>
-
-</html>
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/explain.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

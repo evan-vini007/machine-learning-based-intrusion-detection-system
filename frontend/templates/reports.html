@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="panel">
+    <form class="toolbar" id="reportFilters" autocomplete="off">
+        <label class="field">Time range
+            <select name="range" id="rangeSelect">
+                <option value="24h">Last 24 hours</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+                <option value="all" selected>All time</option>
+                <option value="custom">Custom…</option>
+            </select>
+        </label>
+        <label class="field" id="fromWrap" hidden>From<input type="date" name="from"></label>
+        <label class="field" id="toWrap" hidden>To<input type="date" name="to"></label>
+        <label class="field">Attack category
+            <select name="attack_type" id="reportAttack"><option value="">All categories</option></select>
+        </label>
+        <label class="field">Source
+            <select name="source" id="reportSource"><option value="">All sources</option></select>
+        </label>
+        <div class="panel-actions grow">
+            <button class="btn" type="button" id="dlCsv"><svg class="icon"><use href="#i-download"/></svg>Export CSV</button>
+            <button class="btn" type="button" id="dlJson"><svg class="icon"><use href="#i-download"/></svg>Export JSON</button>
+            <a class="btn primary" id="printLink" href="/reports/print" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-printer"/></svg>Printable report / PDF</a>
+        </div>
+    </form>
+    <p class="subtle" id="rangeLabel"></p>
+</div>
+
+<div class="grid kpis mt">
+    <div class="panel kpi"><div class="kpi-label">Detections in range</div><div class="kpi-value" id="rTotal">—</div></div>
+    <div class="panel kpi"><div class="kpi-label">Attack flows</div><div class="kpi-value" id="rAttacks">—</div><div class="kpi-note" id="rAttackPct"></div></div>
+    <div class="panel kpi"><div class="kpi-label">Benign flows</div><div class="kpi-value" id="rBenign">—</div></div>
+    <div class="panel kpi"><div class="kpi-label">Labelled replay accuracy</div><div class="kpi-value" id="rReplay">—</div><div class="kpi-note" id="rReplayNote"></div></div>
+</div>
+
+<div class="grid wide-left mt">
+    <div class="panel">
+        <div class="panel-head"><div><h2>Detections over time</h2><p id="rTrendSub"></p></div></div>
+        <div class="chart-box"><canvas id="reportTrend" role="img" aria-label="Detections over time"></canvas></div>
+    </div>
+    <div class="panel">
+        <div class="panel-head"><div><h2>Attack categories</h2><p>Share of attack detections</p></div></div>
+        <div class="chart-box"><canvas id="reportAttackChart" role="img" aria-label="Attack categories"></canvas></div>
+    </div>
+</div>
+
+<div class="grid cols-2 mt">
+    <div class="panel">
+        <div class="panel-head"><div><h2>Severity breakdown</h2></div></div>
+        <div id="sevBars"></div>
+    </div>
+    <div class="panel">
+        <div class="panel-head"><div><h2>Sources</h2><p>Where detections came from</p></div></div>
+        <div id="srcBars"></div>
+    </div>
+</div>
+
+<div class="panel mt">
+    <div class="panel-head"><div><h2>Audit log</h2><p>Incident status changes, uploads, exports and administrative actions</p></div></div>
+    <div class="table-wrap"><table class="data">
+        <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+        <tbody id="auditBody"><tr><td colspan="5"><div class="empty-state">Loading…</div></td></tr></tbody>
+    </table></div>
+    <div class="pager" id="auditPager"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

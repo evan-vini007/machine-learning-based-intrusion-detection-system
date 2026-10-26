@@ -1,0 +1,32 @@
+{
+  "_doc": [
+    "Severity assignment rules for ML-IDS detections (edit this file to change them; restart the app).",
+    "1. A BENIGN prediction is always severity 'info' and never opens an incident.",
+    "2. An ATTACK prediction starts from the base severity of its attack category (category_severity).",
+    "   The base reflects the potential impact of the attack type, NOT the model's confidence.",
+    "3. If the model's attack score is below low_confidence_threshold the severity is lowered one level",
+    "   and the reason records that the alert needs analyst review.",
+    "4. Unknown attack categories use default_attack_severity.",
+    "5. An incident is opened automatically when severity >= incident_min_severity."
+  ],
+  "levels": ["info", "low", "medium", "high", "critical"],
+  "default_attack_severity": "medium",
+  "low_confidence_threshold": 0.6,
+  "incident_min_severity": "medium",
+  "category_severity": {
+    "Bot":                        {"severity": "critical", "rationale": "Indicates a host already compromised and controlled by a botnet."},
+    "Infiltration":               {"severity": "critical", "rationale": "Internal host compromise / lateral movement."},
+    "Heartbleed":                 {"severity": "critical", "rationale": "Exploit that leaks server memory (keys, credentials)."},
+    "Web Attack - Sql Injection": {"severity": "critical", "rationale": "Can expose or modify application databases."},
+    "Web Attack - Brute Force":   {"severity": "high",     "rationale": "Credential guessing against a web application."},
+    "Web Attack - XSS":           {"severity": "high",     "rationale": "Script injection against web application users."},
+    "FTP-Patator":                {"severity": "high",     "rationale": "Credential brute force against FTP."},
+    "SSH-Patator":                {"severity": "high",     "rationale": "Credential brute force against SSH."},
+    "DDoS":                       {"severity": "high",     "rationale": "Distributed attack on service availability."},
+    "DoS Hulk":                   {"severity": "high",     "rationale": "HTTP flood against service availability."},
+    "DoS GoldenEye":              {"severity": "high",     "rationale": "HTTP keep-alive flood against service availability."},
+    "DoS slowloris":              {"severity": "medium",   "rationale": "Slow connection-exhaustion DoS."},
+    "DoS Slowhttptest":           {"severity": "medium",   "rationale": "Slow HTTP connection-exhaustion DoS."},
+    "PortScan":                   {"severity": "medium",   "rationale": "Reconnaissance; often precedes an attack but causes no direct damage."}
+  }
+}

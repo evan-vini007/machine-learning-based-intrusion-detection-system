@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="modelError"></div>
+
+<div class="grid wide-right">
+    <div class="panel">
+        <div class="panel-head"><div><h2>Model card</h2><p>Artifact currently loaded by the server</p></div></div>
+        <dl class="kv" id="modelCard"><dt>Status</dt><dd>Loading…</dd></dl>
+    </div>
+    <div class="panel">
+        <div class="panel-head"><div><h2>Held-out test results</h2><p id="testSubtitle">Final evaluation (test split used once)</p></div>
+            <span class="chip" id="staleChip" hidden><span class="dot"></span>Stale</span></div>
+        <h3 class="subtle">Binary detection — attack vs benign</h3>
+        <div class="metric-grid mt" id="binaryMetrics"></div>
+        <h3 class="subtle mt-lg">Multiclass — attack category</h3>
+        <div class="metric-grid mt" id="multiMetrics"></div>
+    </div>
+</div>
+
+<div class="panel mt">
+    <div class="panel-head"><div><h2>Comparison with the original project</h2>
+        <p>Rows are only comparable when evaluated on the same test rows — see the “Test rows” column</p></div></div>
+    <div class="table-wrap"><table class="data">
+        <thead><tr><th>Model / protocol</th><th class="num">Test rows</th><th class="num">Accuracy</th><th class="num">Macro F1</th>
+            <th class="num">Attack recall</th><th class="num">False-positive rate</th><th>Notes</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+    </table></div>
+</div>
+
+<div class="grid cols-2 mt">
+    <div class="panel">
+        <div class="panel-head"><div><h2>Per-class performance</h2><p>Test split, natural class distribution</p></div></div>
+        <div class="table-wrap"><table class="data">
+            <thead><tr><th>Class</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Support</th></tr></thead>
+            <tbody id="perClassBody"></tbody>
+        </table></div>
+    </div>
+    <div class="panel">
+        <div class="panel-head"><div><h2>Confusion matrix</h2><p>Row-normalised (% of each true class); hover for counts</p></div></div>
+        <div class="cm-wrap" id="cmBox"></div>
+    </div>
+</div>
+
+<div class="grid cols-2 mt">
+    <div class="panel">
+        <div class="panel-head"><div><h2>Global feature importance</h2><p>Mean decrease in impurity (top 15)</p></div></div>
+        <div id="importanceBars"></div>
+        <p class="subtle mt">Impurity importance is biased toward features with many distinct values. Permutation importance on
+            validation data was near zero for every feature because many features are strongly correlated (the forest
+            can substitute one for another). Importance shows what the model uses, not what causes an attack.</p>
+    </div>
+    <div class="panel">
+        <div class="panel-head"><div><h2>Alert threshold</h2><p id="thresholdSubtitle">Validation split: recall and false-positive rate vs threshold</p></div></div>
+        <div class="chart-box"><canvas id="thresholdChart" role="img" aria-label="Threshold trade-off chart"></canvas></div>
+    </div>
+</div>
+
+<div class="grid cols-3 mt">
+    <div class="panel">
+        <div class="panel-head"><div><h2>Data &amp; leakage audit</h2><p>What changed in the evaluation protocol</p></div></div>
+        <dl class="kv" id="auditBox"></dl>
+    </div>
+    <div class="panel">
+        <div class="panel-head"><div><h2>Inference performance</h2><p>Measured on this machine</p></div></div>
+        <dl class="kv" id="perfBox"></dl>
+    </div>
+    <div class="panel">
+        <div class="panel-head"><div><h2>Unseen attack types</h2><p>Classes excluded from training (&lt;100 rows)</p></div></div>
+        <div id="rareBox"></div>
+    </div>
+</div>
+
+<div class="panel mt">
+    <div class="panel-head"><div><h2>Methodology &amp; limitations</h2></div></div>
+    <div id="methodBox" class="subtle"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/model.js') }}"></script>
+{% endblock %}
