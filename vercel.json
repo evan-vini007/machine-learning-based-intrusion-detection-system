@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "{backend/**,frontend/**,config/**,models/model_manifest.json,models/mlids_rf_v2.joblib,results/**,data/processed/detection_history.json,data/processed/splits_v2/demo_replay_samples.csv}"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}

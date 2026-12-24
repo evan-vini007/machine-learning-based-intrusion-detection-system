@@ -9,7 +9,7 @@ scikit-learn==1.9.0
 joblib==1.5.3
 
 # Testing
-pytest==9.1.1
+# pytest==9.1.1  (dev only: pip install pytest)
 
 # Optional / not used by the current application (installed in the original venv):
 # scapy      - only needed for a future live flow collector (see docs/LIVE_MONITORING.md)

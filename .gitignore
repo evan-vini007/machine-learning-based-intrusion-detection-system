@@ -19,3 +19,6 @@ instance/
 data/processed/splits_v2/*.npz
 logs/*.log
 logs/*.log.*
+
+# Deployed model artifact (needed by Vercel)
+!models/mlids_rf_v2.joblib
